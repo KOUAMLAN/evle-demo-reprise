@@ -1,0 +1,426 @@
+:root {
+  --accent: #6d28d9;
+  --accent-clair: #ede9fe;
+  --noir: #1a1a1a;
+  --gris: #4b5563;
+  --fond: #f6f4fb;
+  --blanc: #ffffff;
+  --bordure: #e5e7eb;
+  --ombre: 0 3px 15px rgba(0, 0, 0, 0.1);
+  --rayon: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--noir);
+  background: var(--blanc);
+  line-height: 1.55;
+  padding-bottom: 6.75rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--noir);
+  color: var(--blanc);
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 20;
+}
+
+.bandeau-demo {
+  background: var(--accent-clair);
+  color: var(--noir);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.bandeau-demo a {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-weight: 700;
+}
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+}
+
+.marque {
+  text-decoration: none;
+  color: inherit;
+}
+
+.marque__nom {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.marque__metier {
+  display: block;
+  color: var(--gris);
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.btn-appel,
+.btn-secondaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.btn-appel {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.btn-appel--large {
+  width: 100%;
+}
+
+.btn-secondaire {
+  background: var(--blanc);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  width: 100%;
+}
+
+.hero,
+.section,
+.pied {
+  padding: 1.1rem 1rem;
+}
+
+#avant,
+#apres,
+#pages,
+#tarifs,
+#liste-services,
+#demande {
+  scroll-margin-top: 8.5rem;
+}
+
+.hero {
+  background: var(--fond);
+}
+
+.hero__surtitre {
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.hero h1,
+.section h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin-bottom: 0.55rem;
+}
+
+.hero__texte,
+.section__intro,
+.section p {
+  color: var(--gris);
+  margin-bottom: 0.75rem;
+}
+
+.hero__infos {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.hero__infos div {
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  padding: 0.55rem 0.9rem;
+  box-shadow: var(--ombre);
+}
+
+.hero__infos dt {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero__infos dd {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hero__actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero__actions .btn-appel {
+  display: none;
+}
+
+.cartes {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.carte {
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  padding: 1rem;
+  box-shadow: var(--ombre);
+}
+
+.carte h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.carte p {
+  margin: 0;
+}
+
+.section--fond {
+  background: var(--fond);
+}
+
+.liste {
+  padding-left: 1.2rem;
+  color: var(--gris);
+}
+
+.liste li + li {
+  margin-top: 0.35rem;
+}
+
+.formulaire {
+  display: grid;
+  gap: 0.9rem;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-weight: 700;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+}
+
+.champ textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.erreur {
+  color: #b91c1c;
+  font-size: 0.92rem;
+}
+
+.succes {
+  color: #166534;
+  font-weight: 700;
+}
+
+.formulaire__note,
+.pied__mention {
+  color: var(--gris);
+  font-size: 0.92rem;
+}
+
+.pied {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.pied a {
+  color: #ddd6fe;
+}
+
+.pied p + p {
+  margin-top: 0.4rem;
+}
+
+.appel-fixe {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--blanc);
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.35);
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .bandeau-demo {
+    font-size: 0.92rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .entete__inner,
+  .hero,
+  .section,
+  .pied {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .entete__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .hero,
+  .section,
+  .pied {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero h1,
+  .section h2 {
+    font-size: 2.1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero__infos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+
+  .hero__infos div {
+    padding: 0.9rem 1rem;
+  }
+
+  .hero__actions .btn-appel {
+    display: inline-flex;
+  }
+
+  .hero__actions {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
+  .btn-appel--large,
+  .btn-secondaire {
+    width: auto;
+  }
+
+  .cartes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cartes--pages {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .formulaire {
+    max-width: 40rem;
+    padding: 1.5rem;
+  }
+
+  .appel-fixe {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .entete__inner,
+  .hero,
+  .section,
+  .pied {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cartes,
+  .cartes--pages {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
