@@ -1,0 +1,87 @@
+.appel-sticky {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff !important;
+  text-decoration: none !important;
+  font: 700 15px/1.2 Arial, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: appel-pulse 1.8s ease-in-out infinite;
+}
+
+.appel-sticky:hover,
+.appel-sticky:focus {
+  transform: translateY(-2px) scale(1.03);
+}
+
+body {
+  padding-bottom: 88px;
+}
+
+.reveal-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-ready .reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-ready .carte,
+.reveal-ready .card,
+.reveal-ready article,
+.reveal-ready .formation-carte {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.7s ease;
+}
+
+.reveal-ready .carte:hover,
+.reveal-ready .card:hover,
+.reveal-ready article:hover,
+.reveal-ready .formation-carte:hover {
+  transform: translateY(-6px);
+}
+
+.SliderContainer .reveal-item,
+.carousel .reveal-item,
+.SlideCard.reveal-item,
+#banner .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes appel-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+  50% { box-shadow: 0 10px 34px rgba(116, 81, 252, 0.55); }
+}
+
+@media (max-width: 700px) {
+  .appel-sticky {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appel-sticky,
+  .reveal-ready .reveal-item,
+  .reveal-ready .carte,
+  .reveal-ready .card,
+  .reveal-ready article,
+  .reveal-ready .formation-carte {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
