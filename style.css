@@ -1,0 +1,10 @@
+@import url("./innovation.css");
+:root {
+  --bg: #f5f7f6;
+  --ink: #14211c;
+  --muted: #4d6159;
+  --card: #ffffff;
+  --accent: #1f7a57;
+  --accent-ink: #fff;
+}
+.tel-cache { opacity: 0.25; }

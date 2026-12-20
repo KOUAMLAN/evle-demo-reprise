@@ -1,3 +1,72 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="./favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="./logo192.png"/><link rel="manifest" href="./manifest.json"/><title>724 Events</title><script defer="defer" src="./static/js/main.659500cc.js"></script><link href="./static/css/main.e66a9041.css" rel="stylesheet">  <link rel="stylesheet" href="./animations/appel.css">
-</head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div>  <script src="./animations/appel.js"></script>
-</body></html>
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reprise de site - Avant et après</title>
+  <meta name="description" content="Exemple de reprise de site : téléphone et formulaire remis en évidence.">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./animations/appel.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="marque" href="./index.html">Reprise de site</a>
+    <nav>
+      <a href="#innovation">Avant / après</a>
+      <a href="#suite">La reprise</a>
+      <a class="tel-lien" href="tel:+33746196409">07 46 19 64 09</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="kicker">TPE ou PME</p>
+        <h1>Voir le blocage. Puis remettre l’appel en premier.</h1>
+        <p>Un site déjà en ligne peut perdre des appels si le téléphone est caché. La reprise le remet sous les yeux.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="./images/hall-expo.png" alt="Entreprise qui présente son activité">
+      </div>
+    </section>
+
+    <section class="innovation" id="innovation">
+      <p class="kicker">Innovation avant le cahier des charges</p>
+      <h2>Comparer le site avant et après.</h2>
+      <p>Un cahier des charges de reprise parle souvent de corrections. Ici, le visiteur voit tout de suite la différence : téléphone caché, puis téléphone visible.</p>
+      <div class="choix">
+        <button type="button" class="actif" data-vue="avant">Avant</button>
+        <button type="button" data-vue="apres">Après</button>
+      </div>
+      <div class="duo">
+        <div class="ecran ancien" id="vue-avant">
+          <p>Menu long</p>
+          <p class="tel-cache">Contact</p>
+          <p>Le numéro est en bas de page, difficile à voir sur mobile.</p>
+        </div>
+        <div class="ecran nouveau" id="vue-apres" hidden>
+          <p>Activité claire</p>
+          <p><a class="btn btn-plein" href="tel:+33746196409">07 46 19 64 09</a></p>
+          <p>Formulaire visible. Lecture possible sur téléphone.</p>
+        </div>
+      </div>
+      <p class="resultat" id="reprise-resultat">Avant : le téléphone est difficile à trouver. Le visiteur part sans appeler.</p>
+    </section>
+
+    <section class="bloc" id="suite">
+      <h2>Ce que la reprise remet en place</h2>
+      <div class="grille">
+        <article class="carte"><div><h3>Téléphone</h3><p>Le numéro redevient cliquable et visible.</p></div></article>
+        <article class="carte"><div><h3>Formulaire</h3><p>La demande se voit sans chercher.</p></div></article>
+        <article class="carte"><div><h3>Mobile</h3><p>Les pages importantes restent lisibles sur smartphone.</p></div></article>
+      </div>
+      <p>Reprise : 250 €. Diagnostic ciblé : 150 € si vous voulez d’abord voir ce qui bloque.</p>
+      <p><a class="btn btn-plein" href="tel:+33746196409">Appeler 07 46 19 64 09</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Reprise de site · <a href="mailto:williams@evle-dev.fr">williams@evle-dev.fr</a></p>
+  </footer>
+  <script src="./script.js"></script>
+  <script src="./animations/appel.js"></script>
+</body>
+</html>
