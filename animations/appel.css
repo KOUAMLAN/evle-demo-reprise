@@ -15,6 +15,7 @@
   font: 800 16px/1.2 Arial, sans-serif;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   animation: appel-pulse 1.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .appel-sticky:hover,
@@ -35,6 +36,7 @@
   text-decoration: none !important;
   font: 800 16px/1.2 Arial, sans-serif;
   animation: appel-pulse 1.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .appel-bandeau {
@@ -94,23 +96,75 @@ body {
   transform: none;
 }
 
+.hero-photo {
+  overflow: hidden;
+}
+
 .hero-photo img {
   transform-origin: center;
+  will-change: transform, clip-path;
+}
+
+.appel-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--bg, #111);
+  pointer-events: none;
+  clip-path: inset(0 0 0 0);
 }
 
 .carte,
 .card,
 article,
-.formation-carte {
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+.formation-carte,
+.fiche {
+  transition: box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+}
+
+.carte img,
+.formation-carte img,
+.fiche img {
+  transition: transform 0.55s ease;
 }
 
 .carte:hover,
 .card:hover,
 article:hover,
-.formation-carte:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 36px rgba(27, 27, 27, 0.12);
+.formation-carte:hover,
+.fiche:hover {
+  box-shadow: 0 22px 40px rgba(27, 27, 27, 0.16);
+}
+
+.carte:hover img,
+.formation-carte:hover img,
+.fiche:hover img {
+  transform: scale(1.08);
+}
+
+.choix button,
+.puce,
+.btn,
+.plat,
+.fiche {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.choix button:active,
+.puce:active,
+.btn:active,
+.plat:active {
+  transform: scale(0.96);
+}
+
+.resultat.is-live {
+  animation: appel-pop 0.45s ease;
+}
+
+@keyframes appel-pop {
+  from { transform: translateY(10px) scale(0.98); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
 }
 
 .SliderContainer .reveal-item,
@@ -148,7 +202,10 @@ article:hover,
   .carte,
   .card,
   article,
-  .formation-carte {
+  .formation-carte,
+  .fiche,
+  .appel-voile,
+  .resultat.is-live {
     animation: none;
     opacity: 1;
     transform: none;

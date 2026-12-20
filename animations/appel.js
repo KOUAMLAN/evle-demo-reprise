@@ -41,8 +41,8 @@
   function fromSearchOrSocial() {
     var ref = (document.referrer || "").toLowerCase();
     var query = (location.search || "").toLowerCase();
-    return /[?&](utm_source|appel)=/.test(query) ||
-      /google\.|bing\.|qwant\.|yahoo\.|duckduckgo\.|facebook\.|instagram\.|linkedin\.|tiktok\.|twitter\.|x\.com|whatsapp\./.test(ref);
+    return /[?&](utm_source|appel|gclid|gbraid|wbraid)=/.test(query) ||
+      /google\.|bing\.|qwant\.|yahoo\.|duckduckgo\.|facebook\.|instagram\.|linkedin\.|tiktok\.|twitter\.|x\.com|whatsapp\.|googleads\./.test(ref);
   }
 
   function addSourceBanner() {
@@ -72,10 +72,10 @@
 
   function collectItems() {
     return Array.prototype.slice.call(
-      document.querySelectorAll("section, article, .carte, .card, .formation-carte, .innovation, header, footer, form")
+      document.querySelectorAll("section, article, .carte, .card, .formation-carte, .innovation, .fiche, header, footer, form")
     ).filter(function (item) {
       if (item.classList.contains("appel-sticky") || item.closest(".appel-sticky")) return false;
-      if (item.closest(".SliderContainer, .carousel, .SlideCard, #banner, .appel-marquee, .appel-bandeau")) return false;
+      if (item.closest(".SliderContainer, .carousel, .SlideCard, #banner, .appel-marquee, .appel-bandeau, .appel-voile")) return false;
       if (item.classList.contains("SlideCard") || item.classList.contains("carousel-item")) return false;
       if (item.tagName === "HEADER" || item.classList.contains("hero") || item.classList.contains("site-header")) return false;
       return true;
@@ -85,6 +85,63 @@
   function showAll(items) {
     items.forEach(function (item) {
       item.classList.add("is-visible");
+    });
+  }
+
+  function bindClicks() {
+    document.addEventListener("click", function (event) {
+      var target = event.target.closest("button, .btn, .appel-hero, .appel-sticky, .fiche, .carte, .plat");
+      if (!target || reduceMotion || !window.gsap) return;
+      gsap.fromTo(target, { scale: 0.96 }, { scale: 1, duration: 0.32, ease: "power3.out" });
+      var result = document.querySelector(".resultat, #selection, #finder-resultat, #resultat-besoin, #compare-resultat");
+      if (result) {
+        result.classList.remove("is-live");
+        void result.offsetWidth;
+        result.classList.add("is-live");
+      }
+    });
+  }
+
+  function bindTilt() {
+    if (reduceMotion || !window.gsap) return;
+    document.querySelectorAll(".carte, .fiche, .formation-carte, .card, article.carte").forEach(function (card) {
+      if (card.dataset.tilt === "1") return;
+      card.dataset.tilt = "1";
+      card.addEventListener("mousemove", function (event) {
+        var box = card.getBoundingClientRect();
+        var x = (event.clientX - box.left) / box.width - 0.5;
+        var y = (event.clientY - box.top) / box.height - 0.5;
+        gsap.to(card, {
+          rotateY: x * 10,
+          rotateX: -y * 10,
+          transformPerspective: 900,
+          duration: 0.28,
+          ease: "power2.out"
+        });
+      });
+      card.addEventListener("mouseleave", function () {
+        gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.45, ease: "power3.out" });
+      });
+    });
+  }
+
+  function bindMagnetic() {
+    if (reduceMotion || !window.gsap) return;
+    document.querySelectorAll(".appel-sticky, .appel-hero, .btn-plein, .tel-lien").forEach(function (btn) {
+      if (btn.dataset.magnet === "1") return;
+      btn.dataset.magnet = "1";
+      btn.addEventListener("mousemove", function (event) {
+        var box = btn.getBoundingClientRect();
+        gsap.to(btn, {
+          x: (event.clientX - box.left - box.width / 2) * 0.22,
+          y: (event.clientY - box.top - box.height / 2) * 0.22,
+          duration: 0.2,
+          ease: "power2.out"
+        });
+      });
+      btn.addEventListener("mouseleave", function () {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.35, ease: "power3.out" });
+      });
     });
   }
 
@@ -113,6 +170,32 @@
     });
   }
 
+  function startLenis() {
+    if (!window.Lenis || reduceMotion) return;
+    document.documentElement.style.scrollBehavior = "auto";
+    var lenis = new Lenis({ autoRaf: false, lerp: 0.08 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function (time) {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  function playEnter() {
+    if (reduceMotion) return;
+    var voile = document.createElement("div");
+    voile.className = "appel-voile";
+    document.body.appendChild(voile);
+    gsap.to(voile, {
+      clipPath: "inset(0 0 100% 0)",
+      duration: 0.85,
+      ease: "power4.inOut",
+      onComplete: function () {
+        voile.remove();
+      }
+    });
+  }
+
   function revealWithGsap() {
     var items = collectItems();
     document.documentElement.classList.add("reveal-ready");
@@ -121,27 +204,55 @@
     });
 
     gsap.registerPlugin(ScrollTrigger);
+    startLenis();
+    playEnter();
+    bindTilt();
+    bindMagnetic();
+
     var heroTitle = document.querySelector(".hero h1, h1");
     if (heroTitle) {
-      gsap.from(heroTitle, { y: 16, duration: 0.45, ease: "power3.out" });
+      gsap.from(heroTitle, { y: 36, duration: 0.7, ease: "power4.out" });
+    }
+
+    var kicker = document.querySelector(".hero .kicker, .kicker");
+    if (kicker) {
+      gsap.from(kicker, { y: 16, duration: 0.5, ease: "power3.out" });
     }
 
     var photo = document.querySelector(".hero-photo img");
     if (photo) {
-      gsap.from(photo, { scale: 1.16, duration: 1.1, ease: "power2.out" });
+      gsap.fromTo(photo, {
+        scale: 1.22,
+        clipPath: "inset(18% 18% 18% 18% round 28px)"
+      }, {
+        scale: 1,
+        clipPath: "inset(0% 0% 0% 0% round 18px)",
+        duration: 1.25,
+        ease: "power3.out"
+      });
+      gsap.to(photo, {
+        yPercent: 10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".hero-photo",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      });
     }
 
     var heroCall = document.querySelector(".appel-hero");
     if (heroCall) {
-      gsap.from(heroCall, { y: 18, opacity: 0, duration: 0.55, delay: 0.25, ease: "power2.out" });
+      gsap.from(heroCall, { y: 22, opacity: 0, duration: 0.55, delay: 0.18, ease: "power3.out" });
     }
 
     items.forEach(function (item, index) {
       gsap.to(item, {
         opacity: 1,
         y: 0,
-        duration: 0.55,
-        delay: Math.min(index * 0.03, 0.18),
+        duration: 0.7,
+        delay: Math.min(index * 0.04, 0.2),
         ease: "power3.out",
         scrollTrigger: {
           trigger: item,
@@ -154,9 +265,24 @@
       });
     });
 
+    var gallery = document.querySelectorAll(".galerie img, .grille .carte img, .hero-photo img");
+    if (gallery.length) {
+      gsap.from(gallery, {
+        y: 28,
+        scale: 1.06,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: gallery[0],
+          start: "top 92%"
+        }
+      });
+    }
+
     var button = document.querySelector(".appel-sticky");
     if (button) {
-      gsap.from(button, { y: 28, opacity: 0, duration: 0.55, delay: 0.2, ease: "power2.out" });
+      gsap.from(button, { y: 36, opacity: 0, duration: 0.55, delay: 0.2, ease: "power3.out" });
     }
     ScrollTrigger.refresh();
   }
@@ -179,6 +305,7 @@
     addMarquee();
     addSourceBanner();
     addJsonLd();
+    bindClicks();
     var items = collectItems();
     if (reduceMotion || items.length === 0) {
       showAll(items);
@@ -187,7 +314,10 @@
 
     loadScript("https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js")
       .then(function () {
-        return loadScript("https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js");
+        return Promise.all([
+          loadScript("https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"),
+          loadScript("https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js")
+        ]);
       })
       .then(function () {
         revealWithGsap();
